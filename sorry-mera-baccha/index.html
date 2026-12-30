@@ -314,7 +314,245 @@
     from{ transform:translate(0,0) scale(.6); opacity:1; }
     to{ transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot)); opacity:0; }
   }
+  /* ---------- opening animation: dreamy gift reveal ---------- */
+  body.locked{ overflow:hidden; }
+  .opening{
+    position:fixed; inset:0; z-index:50;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    text-align:center; overflow:hidden;
+    background:
+      radial-gradient(400px 320px at 50% 34%, rgba(251,205,218,.95) 0%, transparent 70%),
+      radial-gradient(440px 360px at 88% 4%, rgba(205,192,238,.95) 0%, transparent 70%),
+      radial-gradient(480px 400px at 6% 98%, rgba(251,220,200,.9) 0%, transparent 70%),
+      linear-gradient(168deg,#f6e3f2 0%,#fbd9e2 42%,#e6dcf6 78%,#dcd2f2 100%);
+    transition:opacity .85s ease, transform .85s ease;
+  }
+  .opening.closing{ opacity:0; transform:scale(1.07); pointer-events:none; }
+  .opening.closing.fast{ transition-duration:.35s; }
+  .opening-moon{
+    position:absolute; top:11.5%; right:7%; width:52px; height:52px;
+    filter:drop-shadow(0 0 14px rgba(240,199,110,.95));
+    animation:moonGlow 3.4s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes moonGlow{
+    from{ transform:translateY(0) rotate(-4deg); opacity:.85; }
+    to{ transform:translateY(-7px) rotate(3deg); opacity:1; }
+  }
+  .opening-sparkle{
+    position:absolute; line-height:1; pointer-events:none; opacity:0;
+    animation:twinkle 2.9s ease-in-out infinite; will-change:transform,opacity;
+  }
+  .opening-heart{
+    position:absolute; bottom:-40px; color:#e8a7b4; opacity:.5;
+    pointer-events:none; animation:rise linear infinite; will-change:transform;
+  }
+  .star-dot{
+    position:absolute; border-radius:50%; background:#fff; pointer-events:none;
+    opacity:0; animation:starTwinkle ease-in-out infinite; will-change:transform,opacity;
+  }
+  @keyframes starTwinkle{
+    0%,100%{ transform:scale(.6); opacity:.15; }
+    50%{ transform:scale(1.25); opacity:.95; }
+  }
+  .shooting-star{
+    position:absolute; top:9%; left:72%; width:110px; height:2.5px; border-radius:999px;
+    background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,244,214,.95));
+    transform:rotate(24deg); opacity:0; pointer-events:none;
+    animation:shoot 7.5s ease-in-out 2.6s infinite; will-change:transform,opacity;
+  }
+  .shooting-star::after{
+    content:""; position:absolute; right:-3px; top:50%; width:7px; height:7px;
+    transform:translateY(-50%); border-radius:50%;
+    background:#fff6dd; box-shadow:0 0 12px 4px rgba(246,216,148,.9);
+  }
+  @keyframes shoot{
+    0%{ transform:translate(0,0) rotate(24deg); opacity:0; }
+    4%{ opacity:1; }
+    13%{ transform:translate(-46vw,20vh) rotate(24deg); opacity:0; }
+    100%{ transform:translate(-46vw,20vh) rotate(24deg); opacity:0; }
+  }
+  .opening-for{
+    position:relative; z-index:2;
+    font-family:"Great Vibes",cursive; font-size:clamp(48px,14vw,62px);
+    color:#1e1714; margin:0 0 6px; line-height:1.15;
+    text-shadow:0 2px 16px rgba(217,107,130,.35);
+    animation:openingIn .9s ease both;
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  @keyframes openingIn{
+    from{ opacity:0; transform:translateY(16px) scale(.96); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .gift-btn{
+    position:relative; z-index:2;
+    font:inherit; background:none; border:0; padding:0; cursor:pointer;
+    width:min(54vw,216px); height:min(54vw,216px);
+    animation:openingIn .9s .15s ease both;
+  }
+  .gift-rays{
+    position:absolute; inset:-46% -46%; border-radius:50%; pointer-events:none;
+    background:repeating-conic-gradient(from 0deg, rgba(255,240,205,.34) 0deg 7deg, transparent 7deg 21deg);
+    -webkit-mask-image:radial-gradient(circle, #000 0%, transparent 66%);
+    mask-image:radial-gradient(circle, #000 0%, transparent 66%);
+    animation:raysSpin 26s linear infinite; will-change:transform;
+  }
+  @keyframes raysSpin{ to{ transform:rotate(360deg); } }
+  .gift-halo{
+    position:absolute; inset:-14% -14%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(249,194,205,.95) 0%, rgba(249,194,205,.4) 52%, transparent 72%);
+    animation:haloPulse 2.6s ease-in-out infinite alternate;
+  }
+  .gift-shadow{
+    position:absolute; left:16%; right:16%; bottom:-7%; height:20px; border-radius:50%;
+    background:radial-gradient(ellipse, rgba(176,95,112,.4) 0%, transparent 70%);
+    animation:shadowPulse 2.6s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes shadowPulse{
+    0%,100%{ transform:scaleX(1); opacity:.85; }
+    50%{ transform:scaleX(.8); opacity:.5; }
+  }
+  .gift-ring{
+    position:absolute; left:50%; top:44%; width:64%; height:64%;
+    transform:translate(-50%,-50%) scale(.35); border-radius:50%;
+    border:3px solid rgba(246,216,148,.95); opacity:0; pointer-events:none;
+  }
+  @keyframes haloPulse{
+    from{ transform:scale(.92); opacity:.65; }
+    to{ transform:scale(1.08); opacity:1; }
+  }
+  .gift-svg{
+    position:relative; width:100%; height:100%; display:block;
+    filter:drop-shadow(0 16px 26px rgba(201,107,130,.38));
+    animation:giftBounce 2.6s ease-in-out infinite;
+    transition:transform .5s ease;
+    will-change:transform;
+  }
+  /* gentle bounce, then an excited anticipation wiggle, repeat */
+  @keyframes giftBounce{
+    0%,100%{ transform:translateY(0) rotate(-1.2deg) scale(1); }
+    26%{ transform:translateY(-14px) rotate(1.2deg) scale(1.035); }
+    52%{ transform:translateY(0) rotate(0deg) scale(1); }
+    62%{ transform:translateY(-2px) rotate(-3.4deg) scale(1.02); }
+    68%{ transform:translateY(-2px) rotate(3.4deg) scale(1.02); }
+    74%{ transform:translateY(-2px) rotate(-2.6deg) scale(1.02); }
+    80%{ transform:translateY(-2px) rotate(2.6deg) scale(1.02); }
+    88%{ transform:translateY(0) rotate(0deg) scale(1); }
+  }
+  .gift-lid{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .6s cubic-bezier(.3,1.4,.4,1), opacity .55s ease; }
+  .gift-light{
+    position:absolute; left:50%; top:38%; width:70%; height:70%;
+    transform:translate(-50%,-50%) scale(.3); border-radius:50%;
+    background:radial-gradient(circle, rgba(255,246,220,.98) 0%, rgba(251,211,220,.75) 45%, transparent 72%);
+    opacity:0; pointer-events:none;
+  }
+  .opening-hint{
+    position:relative; z-index:2; margin:14px 0 0;
+    font-size:15.5px; font-weight:700; color:#8a4b59;
+    background:rgba(255,250,243,.78); border-radius:999px; padding:10px 20px;
+    box-shadow:0 6px 18px rgba(201,107,130,.18);
+    animation:openingIn .9s .3s ease both, hintPulse 1.9s ease-in-out infinite alternate;
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  @keyframes hintPulse{ from{ transform:scale(1); } to{ transform:scale(1.05); } }
+  .opening-reveal{
+    position:relative; z-index:2; margin:-44px 0 0; min-height:118px;
+    pointer-events:none;
+  }
+  .reveal-name{
+    font-family:"Great Vibes",cursive; font-size:clamp(64px,18vw,82px);
+    color:#1e1714; line-height:1.12; margin:0;
+    text-shadow:0 3px 20px rgba(217,107,130,.45);
+  }
+  .reveal-name .ltr{
+    display:inline-block; opacity:0;
+    transform:translateY(20px) rotate(-7deg) scale(.8);
+    transition:opacity .55s ease, transform .7s cubic-bezier(.3,1.45,.4,1);
+  }
+  .reveal-flourish{
+    display:flex; align-items:center; gap:9px; justify-content:center;
+    margin:0 auto; max-width:210px; color:#d96b82; font-size:13px;
+    opacity:0; transition:opacity .5s ease 1.05s;
+  }
+  .reveal-flourish::before,.reveal-flourish::after{
+    content:""; flex:1; height:1.5px; border-radius:2px;
+    background:linear-gradient(90deg,transparent,#e58ba0);
+    transform:scaleX(0); transition:transform .8s ease 1.05s;
+  }
+  .reveal-flourish::before{ transform-origin:right; }
+  .reveal-flourish::after{ background:linear-gradient(90deg,#e58ba0,transparent); transform-origin:left; }
+  .reveal-sub{
+    font-family:"Great Vibes",cursive; font-size:clamp(34px,9.5vw,42px);
+    color:#8a4b59; margin:2px 0 0; line-height:1.2;
+    opacity:0; transform:translateY(12px);
+    transition:opacity .6s ease 1.25s, transform .6s ease 1.25s;
+  }
+  .opening.opened .opening-for,
+  .opening.opened .opening-hint{ animation:none; opacity:0; transform:translateY(-12px); pointer-events:none; }
+  .opening.opened .reveal-name .ltr{ opacity:1; transform:translateY(0) rotate(0deg) scale(1); }
+  .opening.opened .reveal-name .ltr:nth-child(1){ transition-delay:.38s; }
+  .opening.opened .reveal-name .ltr:nth-child(2){ transition-delay:.5s; }
+  .opening.opened .reveal-name .ltr:nth-child(3){ transition-delay:.62s; }
+  .opening.opened .reveal-name .ltr:nth-child(4){ transition-delay:.74s; }
+  .opening.opened .reveal-name .ltr:nth-child(5){ transition-delay:.86s; }
+  .opening.opened .reveal-flourish{ opacity:1; }
+  .opening.opened .reveal-flourish::before,
+  .opening.opened .reveal-flourish::after{ transform:scaleX(1); }
+  .opening.opened .reveal-sub{ opacity:1; transform:translateY(0); }
+  .opening.opened .gift-rays{ animation:raysBurst 1.5s ease-out both; }
+  @keyframes raysBurst{
+    0%{ transform:rotate(0deg) scale(1); opacity:1; }
+    100%{ transform:rotate(52deg) scale(1.9); opacity:0; }
+  }
+  .opening.opened .gift-ring{ animation:ringOut 1.15s ease-out both; }
+  @keyframes ringOut{
+    0%{ transform:translate(-50%,-50%) scale(.35); opacity:.95; }
+    100%{ transform:translate(-50%,-50%) scale(2.6); opacity:0; }
+  }
+  .opening.opened .gift-shadow{ animation:none; opacity:0; transition:opacity .5s ease; }
+  .opening.opened .gift-svg{ animation:none; transform:scale(1.07); }
+  .opening.opened .gift-lid{ transform:translateY(-104px) rotate(-26deg); opacity:0; }
+  .opening.opened .gift-halo{ animation:none; transform:scale(1.55); opacity:1; transition:transform .8s ease, opacity .8s ease; }
+  .opening.opened .gift-light{ animation:lightBurst 1.25s ease-out both; }
+  @keyframes lightBurst{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.3); }
+    30%{ opacity:1; }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(2.9); }
+  }
+  .opening-skip{
+    position:absolute; z-index:3;
+    top:calc(16px + env(safe-area-inset-top,0px)); right:16px;
+    font:inherit; font-weight:700; font-size:13.5px; color:#8a6d66;
+    background:rgba(255,250,243,.8); border:0; border-radius:999px;
+    min-height:38px; padding:9px 16px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(201,107,130,.16);
+  }
+  .opening-skip:active{ transform:scale(.95); }
+  .burst-p{
+    position:absolute; z-index:4; pointer-events:none; line-height:1;
+    will-change:transform,opacity;
+    animation:burstOut 1.5s cubic-bezier(.17,.67,.35,1) forwards;
+  }
+  .burst-p.petal-p{
+    background:radial-gradient(circle at 32% 32%, #fbd3dc, #efa9ba 70%, #e58ba0);
+    border-radius:85% 6% 85% 6%;
+  }
+  /* spiral out: centre -> curved mid-point -> far point, gently falling */
+  @keyframes burstOut{
+    0%{ transform:translate(-50%,-50%) scale(.4) rotate(0deg); opacity:1; }
+    42%{ transform:translate(calc(-50% + var(--mx)), calc(-50% + var(--my))) scale(1.18) rotate(calc(var(--rot) * .55)); opacity:1; }
+    78%{ opacity:.95; }
+    100%{ transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 92px)) scale(1.05) rotate(var(--rot)); opacity:0; }
+  }
+  .card.enter{ animation:cardIn .75s ease both; }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(18px) scale(.965); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
   @media (prefers-reduced-motion: reduce){
+    .opening{ display:none; }
+    .card.enter{ animation:none; }
     .bg-hearts span, .face.front .heart{ animation:none; }
     .screen.active, .response.show{ animation:none; }
     .flip-inner{ transition:none; }
@@ -328,6 +566,50 @@
 </head>
 <body>
 <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+
+<!-- Opening animation: tap the gift to begin -->
+<div class="opening" id="opening" role="dialog" aria-label="Jyoti ke liye ek gift">
+  <svg class="opening-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#eec27a" d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg>
+  <span class="shooting-star" aria-hidden="true"></span>
+  <button class="opening-skip" id="openingSkip" type="button">Skip →</button>
+  <p class="opening-for">For Jyoti ♡</p>
+  <button class="gift-btn" id="giftBtn" type="button" aria-label="Gift kholne ke liye tap karo">
+    <span class="gift-rays" aria-hidden="true"></span>
+    <span class="gift-halo" aria-hidden="true"></span>
+    <span class="gift-shadow" aria-hidden="true"></span>
+    <span class="gift-light" aria-hidden="true"></span>
+    <span class="gift-ring" aria-hidden="true"></span>
+    <svg class="gift-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="giftBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#efa9ba"/><stop offset="1" stop-color="#c9576f"/>
+        </linearGradient>
+        <linearGradient id="giftLid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e58ba0"/><stop offset="1" stop-color="#d96b82"/>
+        </linearGradient>
+      </defs>
+      <rect x="45" y="94" width="110" height="80" rx="10" fill="url(#giftBody)"/>
+      <path fill="#fff" opacity=".38" d="M70 128c-2.4-3.6-8-2-8 2 0 3.4 4.4 5.8 8 8.6 3.6-2.8 8-5.2 8-8.6 0-4-5.6-5.6-8-2z"/>
+      <path fill="#fff" opacity=".3" d="M130 148c-2-3-6.6-1.7-6.6 1.6 0 2.8 3.6 4.8 6.6 7.1 3-2.3 6.6-4.3 6.6-7.1 0-3.3-4.6-4.6-6.6-1.6z"/>
+      <rect x="92" y="94" width="16" height="80" fill="#eec27a"/>
+      <g class="gift-lid">
+        <ellipse cx="76" cy="46" rx="24" ry="13" fill="#eec27a" transform="rotate(-28 76 46)"/>
+        <ellipse cx="124" cy="46" rx="24" ry="13" fill="#eec27a" transform="rotate(28 124 46)"/>
+        <ellipse cx="76" cy="46" rx="13" ry="6.5" fill="#f6d894" transform="rotate(-28 76 46)"/>
+        <ellipse cx="124" cy="46" rx="13" ry="6.5" fill="#f6d894" transform="rotate(28 124 46)"/>
+        <circle cx="100" cy="56" r="10" fill="#e3ae4e"/>
+        <rect x="34" y="64" width="132" height="32" rx="9" fill="url(#giftLid)"/>
+        <rect x="92" y="64" width="16" height="32" fill="#eec27a"/>
+      </g>
+    </svg>
+  </button>
+  <p class="opening-hint">mera baccha, gift par tap karo ♡</p>
+  <div class="opening-reveal" aria-live="polite" aria-label="Jyoti, mera baccha">
+    <p class="reveal-name" aria-hidden="true"><span class="ltr">J</span><span class="ltr">y</span><span class="ltr">o</span><span class="ltr">t</span><span class="ltr">i</span></p>
+    <div class="reveal-flourish" aria-hidden="true">♥</div>
+    <p class="reveal-sub" aria-hidden="true">mera baccha…</p>
+  </div>
+</div>
 
 <main class="card">
   <div class="toprow">
@@ -576,6 +858,113 @@
     s.style.animationDuration = (11 + Math.random() * 10) + "s";
     s.style.animationDelay = (-Math.random() * 14) + "s";
     bg.appendChild(s);
+  }
+
+  /* opening animation: gift tap -> burst -> reveal -> first screen.
+     Never traps her: gift, anywhere on the overlay, Skip and Esc all work. */
+  var opening = document.getElementById("opening");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (opening && reduceMotion){
+    opening.remove();
+  } else if (opening){
+    document.body.classList.add("locked");
+    var giftBtn = document.getElementById("giftBtn");
+    var skipBtn = document.getElementById("openingSkip");
+    var openingDone = false;
+
+    /* twinkling sparkles + a few rising hearts */
+    var sparkColors = ["#eec27a", "#e58ba0", "#ffffff", "#c9b8e8"];
+    for (var si = 0; si < 30; si++){
+      var sp = document.createElement("span");
+      sp.className = "opening-sparkle";
+      sp.textContent = "✦";
+      sp.style.left = (3 + Math.random() * 94) + "%";
+      sp.style.top = (3 + Math.random() * 92) + "%";
+      /* depth: far sparkles small and slow, near ones bigger and quicker */
+      sp.style.fontSize = (si % 3 === 0 ? 15 + Math.random() * 11 : 8 + Math.random() * 8) + "px";
+      sp.style.color = sparkColors[si % sparkColors.length];
+      sp.style.animationDuration = (2.2 + Math.random() * 2.4) + "s";
+      sp.style.animationDelay = (-Math.random() * 3) + "s";
+      opening.appendChild(sp);
+    }
+    for (var di = 0; di < 24; di++){
+      var sd = document.createElement("span");
+      sd.className = "star-dot";
+      var dsz = 2 + Math.random() * 3.5;
+      sd.style.width = sd.style.height = dsz + "px";
+      sd.style.left = (2 + Math.random() * 96) + "%";
+      sd.style.top = (2 + Math.random() * 94) + "%";
+      sd.style.animationDuration = (1.8 + Math.random() * 2.8) + "s";
+      sd.style.animationDelay = (-Math.random() * 4) + "s";
+      opening.appendChild(sd);
+    }
+    for (var hi = 0; hi < 7; hi++){
+      var oh = document.createElement("span");
+      oh.className = "opening-heart";
+      oh.textContent = "♥";
+      oh.style.left = (5 + Math.random() * 90) + "%";
+      oh.style.fontSize = (13 + Math.random() * 16) + "px";
+      oh.style.animationDuration = (10 + Math.random() * 8) + "s";
+      oh.style.animationDelay = (-Math.random() * 12) + "s";
+      opening.appendChild(oh);
+    }
+
+    function closeOpening(fast){
+      if (openingDone) return;
+      openingDone = true;
+      opening.classList.add("closing");
+      if (fast) opening.classList.add("fast");
+      document.body.classList.remove("locked");
+      var card = document.querySelector(".card");
+      if (card) card.classList.add("enter");
+      setTimeout(function(){ opening.remove(); }, fast ? 420 : 920);
+    }
+
+    function giftBurst(){
+      var r = giftBtn.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.42;
+      var heartColors = ["#d96b82", "#e58ba0", "#c9576f", "#efa9ba"];
+      for (var bi = 0; bi < 38; bi++){
+        var p = document.createElement("span");
+        var kind = bi % 3;
+        p.className = "burst-p" + (kind === 1 ? " petal-p" : "");
+        if (kind === 0){ p.textContent = "♥"; p.style.color = heartColors[bi % heartColors.length]; p.style.fontSize = (15 + Math.random() * 17) + "px"; }
+        else if (kind === 2){ p.textContent = "✦"; p.style.color = "#eec27a"; p.style.fontSize = (12 + Math.random() * 13) + "px"; }
+        else { var sz = 11 + Math.random() * 8; p.style.width = sz + "px"; p.style.height = (sz * 0.85) + "px"; }
+        /* spiral fountain: mostly upward and outward, curving as it flies */
+        var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.6;
+        var dist = 100 + Math.random() * 185;
+        var dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
+        /* mid-point swung sideways from the straight line = spiral arc */
+        var swing = (bi % 2 ? 1 : -1) * (26 + Math.random() * 40);
+        var mx = dx * 0.48 - Math.sin(angle) * swing;
+        var my = dy * 0.48 + Math.cos(angle) * swing - 26;
+        p.style.left = cx + "px";
+        p.style.top = cy + "px";
+        p.style.setProperty("--dx", dx + "px");
+        p.style.setProperty("--dy", dy + "px");
+        p.style.setProperty("--mx", mx + "px");
+        p.style.setProperty("--my", my + "px");
+        p.style.setProperty("--rot", (Math.random() * 340 - 170) + "deg");
+        p.style.animationDuration = (1.35 + Math.random() * 0.65) + "s";
+        p.style.animationDelay = (Math.random() * 0.2) + "s";
+        opening.appendChild(p);
+      }
+    }
+
+    function openGift(){
+      if (openingDone || opening.classList.contains("opened")) return;
+      opening.classList.add("opened");
+      giftBurst();
+      setTimeout(function(){ closeOpening(false); }, 2580);
+    }
+
+    giftBtn.addEventListener("click", function(ev){ ev.stopPropagation(); openGift(); });
+    opening.addEventListener("click", openGift);
+    skipBtn.addEventListener("click", function(ev){ ev.stopPropagation(); closeOpening(true); });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !openingDone) closeOpening(true);
+    });
   }
 })();
 </script>
